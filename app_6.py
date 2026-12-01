@@ -107,7 +107,7 @@ The only personal names included within the tool are those of two Grace Medical 
 
 **PLEASE NOTE:** KNIGHTSClinic AI is a new resource, and the Database (which can be found below) is continuously expanding. As a result, some questions may not currently have an approved answer available.
 
-If a specific question cannot be answered by the system, users should contact the KNIGHTSClinic Co-Leads for assistance. Any unanswered questions are automatically recorded and reviewed to improve future versions of the Database and support future clinic sessions.
+If a specific question cannot be answered by the system, users should contact the KNIGHTSClinic Co-Leads for assistance.
 """)
 
 with st.expander("Current Database"):
@@ -158,64 +158,6 @@ question_embeddings = model.encode(
 # HELPERS
 # ----------------------------------
 
-def save_feedback(
-    user_question,
-    matched_question,
-    feedback_type
-):
-
-    new_row = pd.DataFrame([{
-        "Timestamp": datetime.now(),
-        "User Question": user_question,
-        "Matched Question": matched_question,
-        "Feedback": feedback_type
-    }])
-
-    if os.path.exists("feedback.xlsx"):
-
-        old = pd.read_excel(
-            "feedback.xlsx"
-        )
-
-        new_row = pd.concat(
-            [old, new_row],
-            ignore_index=True
-        )
-
-    new_row.to_excel(
-        "feedback.xlsx",
-        index=False
-    )
-
-
-def save_unanswered(
-    question
-):
-
-    new_row = pd.DataFrame([{
-        "Timestamp": datetime.now(),
-        "Question": question
-    }])
-
-    if os.path.exists(
-        "unanswered_questions.xlsx"
-    ):
-
-        old = pd.read_excel(
-            "unanswered_questions.xlsx"
-        )
-
-        new_row = pd.concat(
-            [old, new_row],
-            ignore_index=True
-        )
-
-    new_row.to_excel(
-        "unanswered_questions.xlsx",
-        index=False
-    )
-
-
 def display_answer(
     answer,
     matched_question,
@@ -242,48 +184,6 @@ def display_answer(
         """,
         unsafe_allow_html=True
     )
-
-    st.divider()
-
-    st.write(
-        "Was this information helpful?"
-    )
-
-    col1, col2 = st.columns(2)
-
-    with col1:
-
-        if st.button(
-            "Helpful",
-            key=f"{key_prefix}_helpful"
-        ):
-
-            save_feedback(
-                user_question,
-                matched_question,
-                "Helpful"
-            )
-
-            st.success(
-                "Thank you for your feedback."
-            )
-
-    with col2:
-
-        if st.button(
-            "Not Helpful",
-            key=f"{key_prefix}_not_helpful"
-        ):
-
-            save_feedback(
-                user_question,
-                matched_question,
-                "Not Helpful"
-            )
-
-            st.success(
-                "Feedback recorded."
-            )
 
 # ----------------------------------
 # SEARCH
@@ -376,30 +276,18 @@ if user_question:
                 "medium"
             )
 
-        else:
+else:
 
-            if st.button(
-                "Submit"
-            ):
-
-                save_unanswered(
-                    user_question
-                )
-
-                st.error(
-                    "No approved answer was found. Please contact Knights Clinical leadership or the Grace Medical Home team."
-                )
+    st.error(
+        "No approved answer was found. Please contact the KNIGHTSClinic Co-Leads for assistance. You may also submit missing topics or workflow suggestions using the 'Suggest a Question or Topic' form above."
+    )
 
     # -------------------
     # LOW CONFIDENCE
     # -------------------
 
-    else:
+else:
 
-        save_unanswered(
-            user_question
-        )
-
-        st.error(
-            "No approved answer was found. Please contact Knights Clinical leadership or the Grace Medical Home team."
-        )
+    st.error(
+        "No approved answer was found. Please contact the KNIGHTSClinic Co-Leads for assistance. You may also submit missing topics or workflow suggestions using the 'Suggest a Question or Topic' form above."
+    )
