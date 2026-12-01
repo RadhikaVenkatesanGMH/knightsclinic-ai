@@ -276,18 +276,14 @@ if user_question:
                 "medium"
             )
 
-else:
+        else:
 
-    st.error(
-        "No approved answer was found. Please contact the KNIGHTSClinic Co-Leads for assistance. You may also submit missing topics or workflow suggestions using the 'Suggest a Question or Topic' form above."
-    )
+            st.error(
+                "No approved answer was found. Please contact the KNIGHTSClinic Co-Leads for assistance. You may also submit missing topics or workflow suggestions using the 'Suggest a Question or Topic' form above."
+            )
 
-    # -------------------
-    # LOW CONFIDENCE
-    # -------------------
+    else:
 
-else:
-
-    st.error(
-        "No approved answer was found. Please contact the KNIGHTSClinic Co-Leads for assistance. You may also submit missing topics or workflow suggestions using the 'Suggest a Question or Topic' form above."
-    )
+        st.error(
+            "No approved answer was found. Please contact the KNIGHTSClinic Co-Leads for assistance. You may also submit missing topics or workflow suggestions using the 'Suggest a Question or Topic' form above."
+        )
