@@ -78,7 +78,7 @@ html, body, [class*="css"] {
 # ----------------------------------
 
 st.markdown(
-    "<div class='title'>KnightsClinic AI</div>",
+    "<div class='title'>KNIGHTSClinic AI</div>",
     unsafe_allow_html=True
 )
 
@@ -87,7 +87,7 @@ st.markdown(
     unsafe_allow_html=True
 )
 st.caption(
-    "AI-powered workflow and EPIC support for KNIGHTSClinic volunteers."
+    "AI-powered workflow and EPIC support for Clinic volunteers."
 )
 
 # ----------------------------------
