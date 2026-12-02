@@ -10,7 +10,7 @@ from sklearn.metrics.pairwise import cosine_similarity
 # ----------------------------------
 
 st.set_page_config(
-    page_title="KnightsClinic AI",
+    page_title="KNIGHTSClinic AI",
     layout="centered"
 )
 
